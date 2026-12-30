@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhishek &amp; Shimon wedding</title>
+<meta name="claude:search" content="A wedding website styled as a royal Indian palace courtyard with scalloped arches and bougainvillea. It shows the couple's story, ceremony schedule, venue, photo gallery, RSVP form and wish wall. The owner can edit details and upload photos.">
+<link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
+<style id="css">
+/* one ivory palace world; layout: arch hero, then alternating ivory and mist courtyards */
+:root{--ivory:#FAF6F0;--mist:#EBF1F5;--rose:#9E2A4B;--gold:#C8A951;--sage:#4A6B5D;--ink:#4b343a;
+--script:'Pinyon Script',cursive;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{background:var(--ivory) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cg fill='none' stroke='%23C8A951' stroke-opacity='.17'%3E%3Cpath d='M24 2Q28 20 46 24Q28 28 24 46Q20 28 2 24Q20 20 24 2Z'/%3E%3Ccircle cx='0' cy='0' r='11'/%3E%3Ccircle cx='48' cy='0' r='11'/%3E%3Ccircle cx='0' cy='48' r='11'/%3E%3Ccircle cx='48' cy='48' r='11'/%3E%3C/g%3E%3C/svg%3E");color:var(--ink);font:400 1.15rem/1.6 var(--serif);overflow-x:hidden}
+img{max-width:100%;display:block}a{color:var(--rose)}
+:focus-visible{outline:2px solid var(--sage);outline-offset:3px}
+[hidden]{display:none!important}
+.sans,label,button,input,select,textarea,.btn,nav a{font-family:var(--sans)}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:4px;justify-content:safe center;overflow-x:auto;background:rgba(250,246,240,.94);border-bottom:1px solid var(--gold);padding:6px 16px}
+nav a{white-space:nowrap;text-decoration:none;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:10px}
+section{padding:72px 20px;position:relative}
+section.mist{background:linear-gradient(var(--mist),rgba(235,241,245,.55))}
+.wrap{max-width:1040px;margin:0 auto}
+h2{font:400 clamp(2.8rem,8vw,4.4rem)/1.1 var(--script);color:var(--rose);text-align:center}
+.lede{text-align:center;max-width:56ch;margin:8px auto 0;font-style:italic}
+.rule{height:2px;width:min(260px,70%);margin:18px auto 40px;background:linear-gradient(90deg,transparent,var(--gold),#fff3c4,var(--gold),transparent);background-size:200% 100%;animation:shim 6s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+.btn{display:inline-block;border:1px solid var(--rose);background:var(--rose);color:var(--ivory);border-radius:99px;padding:12px 26px;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:transform .35s,box-shadow .35s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(158,42,75,.25)}
+.btn.ghost{background:var(--ivory);color:var(--rose)}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#hero{padding:24px 12px 0;text-align:center;overflow:hidden}
+.arch{position:relative;max-width:720px;margin:0 auto;min-height:760px;display:flex;align-items:center;justify-content:center;padding:190px 56px 90px}
+.arch>svg{position:absolute;inset:0;overflow:visible;pointer-events:none}
+.arch .in{position:relative;width:100%;overflow-wrap:anywhere}
+.medal{width:92px;height:92px;margin:0 auto 12px;border-radius:50%;border:2px solid var(--gold);box-shadow:0 0 0 4px var(--ivory),0 0 0 5px var(--gold);display:flex;align-items:center;justify-content:center;font:2.4rem var(--script);color:var(--rose);background:var(--ivory)}
+h1{font:400 clamp(3rem,13vw,6rem)/1.05 var(--script);color:var(--rose)}
+h1 small{display:block;font:italic 1.3rem var(--serif);color:var(--sage);margin:4px 0}
+.when{font:400 .85rem var(--sans);letter-spacing:.2em;text-transform:uppercase;margin:18px 0 6px}
+.sample{font:300 .78rem var(--sans);color:var(--sage);margin:10px 0}
+.skyline{display:block;width:100%;height:110px;fill:var(--gold);opacity:.4;margin-top:-30px}
+.story{display:grid;gap:44px}
+.mile{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:center}
+.mile:nth-child(even){grid-template-columns:1fr 220px}
+.mile:nth-child(even) .frame{order:2}
+.mile h3,.card h3{font:600 1.7rem/1.2 var(--serif);color:var(--rose)}
+.yr{font:500 .8rem var(--sans);letter-spacing:.18em;color:var(--sage)}
+.frame{aspect-ratio:3/4;width:100%;border:2px solid var(--gold);border-radius:50% 50% 8px 8px/36% 36% 8px 8px;padding:6px;background:var(--ivory)}
+.frame>*{width:100%;height:100%;object-fit:cover;border-radius:inherit;background:var(--mist)}
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
+.card{background:var(--ivory);border:1px solid var(--gold);border-radius:130px 130px 10px 10px;padding:48px 24px 26px;text-align:center;box-shadow:inset 0 0 0 5px var(--ivory),inset 0 0 0 6px rgba(200,169,81,.5);transition:transform .45s,box-shadow .45s;display:flex;flex-direction:column;gap:10px;overflow-wrap:anywhere}
+.card:hover{transform:translateY(-6px);box-shadow:inset 0 0 0 5px var(--ivory),inset 0 0 0 6px var(--gold),0 14px 28px rgba(74,107,93,.18)}
+.card .meta{font:400 .85rem/1.7 var(--sans)}
+.dots{display:flex;gap:8px;justify-content:center}.dots i{width:22px;height:22px;border-radius:50%;border:1px solid var(--gold)}
+.card a.btn{margin-top:auto;align-self:center}
+.venue{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.venue .pic{border:2px solid var(--gold);border-radius:200px 200px 8px 8px;padding:7px;aspect-ratio:4/5}
+.venue .pic>*{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.venue h3{font:600 1.4rem var(--serif);color:var(--sage);margin-top:18px}
+.pre{white-space:pre-line}
+.filters{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.filters button{border:1px solid var(--gold);background:var(--ivory);color:var(--rose);border-radius:99px;padding:9px 18px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.grid button{border:1px solid var(--gold);background:var(--ivory);padding:6px;border-radius:120px 120px 8px 8px;cursor:zoom-in;transition:transform .4s}
+.grid button:hover{transform:translateY(-4px) rotate(-.6deg)}
+.grid button>*{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:inherit}
+dialog{margin:auto;border:2px solid var(--gold);border-radius:14px;background:var(--ivory);color:var(--ink);padding:18px;width:min(680px,94vw);max-height:90vh}
+dialog::backdrop{background:rgba(48,24,32,.72)}
+#light img,#light svg{max-height:68vh;width:100%;object-fit:contain}
+form,.panel{background:var(--ivory);border:1px solid var(--gold);border-radius:14px;padding:24px;max-width:640px;margin:0 auto}
+label{display:block;font-size:.8rem;letter-spacing:.05em;margin-top:14px}
+input,select,textarea{width:100%;margin-top:4px;padding:11px;font-size:1rem;border:1px solid #cbb88a;border-radius:8px;background:#fff;color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+fieldset{border:0;margin-top:14px}legend{font:.8rem var(--sans)}
+.check{display:inline-flex;align-items:center;gap:8px;margin:8px 16px 0 0;font-size:.95rem}.check input{width:18px;height:18px;margin:0}
+.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:36px}
+.wish{background:var(--ivory);border-top:3px solid var(--gold);padding:18px;font-style:italic;overflow-wrap:anywhere}
+.wish b{display:block;font:500 .8rem var(--sans);font-style:normal;color:var(--sage);margin-top:8px}
+.link{background:none;border:0;color:var(--rose);text-decoration:underline;cursor:pointer;font-size:.8rem;padding:6px}
+footer{text-align:center;padding:48px 16px 90px}
+#edit{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30}
+details{border:1px solid var(--gold);border-radius:10px;padding:10px 14px;margin-top:12px;background:#fff8}
+summary{cursor:pointer;font:500 .95rem var(--sans);color:var(--rose);padding:4px}
+.item{border-bottom:1px dashed var(--gold);padding-bottom:14px}
+.bar{position:sticky;bottom:-18px;background:var(--ivory);padding:12px 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+table{border-collapse:collapse;font:.82rem var(--sans);width:100%}td,th{border-bottom:1px solid #dccb9b;padding:6px;text-align:left;vertical-align:top}
+.enter{animation:rise 1.1s ease both}
+@keyframes rise{from{opacity:.15;transform:translateY(28px)}}
+@media(max-width:700px){
+.mile,.mile:nth-child(even){grid-template-columns:1fr;text-align:center;justify-items:center;gap:16px}
+.mile:nth-child(even) .frame{order:0}.frame{max-width:220px}
+.venue{grid-template-columns:1fr}.venue .pic{max-width:360px;margin:0 auto;width:100%}
+.arch{padding:150px 34px 60px;min-height:640px}section{padding:56px 18px}}
+.mile{grid-template-columns:minmax(0,420px) 1fr}.mile:nth-child(even){grid-template-columns:1fr minmax(0,420px)}
+.mile .frame{aspect-ratio:auto;border-radius:18px}.mile .frame>*{height:auto}
+@media(max-width:800px){.mile,.mile:nth-child(even){grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;gap:16px}.mile:nth-child(even) .frame{order:0}.mile .frame{max-width:460px}}
+.venue{grid-template-columns:minmax(0,1fr)}.venue .pic{aspect-ratio:auto;border-radius:18px;max-width:none;width:100%}.venue .pic>*{height:auto}
+.venue .pic>svg{max-height:420px}
+#contact{position:relative;margin-top:64px;padding:52px 20px 30px;text-align:center;color:var(--ivory);background:radial-gradient(circle at 50% 0,#c03a62,var(--rose) 55%,#6f1832);border:2px solid var(--gold);border-radius:150px 150px 18px 18px;box-shadow:inset 0 0 0 7px var(--rose),inset 0 0 0 8px var(--gold),0 16px 34px rgba(158,42,75,.25)}
+#contact .crown{position:absolute;left:50%;top:-44px;width:200px;margin-left:-100px}
+#contact .role{font:400 .74rem var(--sans);letter-spacing:.28em;text-transform:uppercase;color:#f3dc98}
+#contact .who{font:400 3.6rem/1.15 var(--script)}
+#contact .say{font-style:italic;max-width:30ch;margin:4px auto 12px}
+#contact .num{font:600 1.55rem var(--serif);letter-spacing:.08em;border-block:1px solid rgba(200,169,81,.6);padding:6px 0;margin:0 auto 18px;max-width:270px}
+#contact .btn{background:linear-gradient(120deg,#e3c76f,#fff0bd,#c8a951);border-color:var(--gold);color:#5c1029;font-weight:500}
+#contact .btn.alt{background:transparent;color:var(--ivory)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<nav aria-label="Sections"><a href="#hero">Home</a><a href="#story">Our journey</a><a href="#events">Events</a><a href="#venue">Venue</a><a href="#gallery">Gallery</a><a href="#rsvp">RSVP</a></nav>
+<main>
+<section id="hero">
+<div class="arch" id="arch"><div class="in">
+<div class="medal" id="mono"></div>
+<h1><span data-k="p1"></span><small>weds</small><span data-k="p2"></span></h1>
+<p class="when" data-k="dates"></p><p class="lede" data-k="city"></p>
+<p class="lede" data-k="invite"></p>
+<div class="row" style="margin-top:22px"><a class="btn" href="#rsvp">RSVP</a><a class="btn ghost" href="#events">View events</a></div>
+<p class="sample" id="sampleNote">Sample names, dates and places, waiting for yours.</p>
+</div></div>
+<svg class="skyline" viewBox="0 0 1200 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><path id="dome" d="M0 110V70H10V52H8Q8 30 32 22Q40 18 40 4Q40 18 48 22Q72 30 72 52H70V70H80V110Z"/></defs><use href="#dome" x="40"/><use href="#dome" x="150" y="20"/><use href="#dome" x="300"/><rect x="0" y="96" width="1200" height="14"/><use href="#dome" x="540" y="12"/><use href="#dome" x="810"/><use href="#dome" x="960" y="20"/><use href="#dome" x="1080"/></svg>
+</section>
+<section id="story" class="mist"><div class="wrap"><h2>Two Families, One Bond</h2><div class="rule"></div><div class="story" id="storyList"></div></div></section>
+<section id="events"><div class="wrap"><h2>The Celebrations</h2><div class="rule"></div><div class="events" id="eventList"></div></div></section>
+<section id="venue" class="mist"><div class="wrap"><h2>The Palace</h2><div class="rule"></div><div class="venue">
+<div class="pic" id="venuePic"></div>
+<div><h2 style="font:600 2rem var(--serif);text-align:left" data-k="venue"></h2><p data-k="address"></p>
+<h3>Directions</h3><p class="pre" data-k="directions"></p><h3>Where to stay</h3><p class="pre" data-k="stay"></p><h3>Arriving</h3><p class="pre" data-k="arrival"></p>
+<div id="contact" hidden>
+<div class="crown" id="crown" aria-hidden="true"></div>
+<p class="role">Your wedding host</p>
+<p class="who" data-k="contactName"></p>
+<p class="say">Reached Damoh, or need a hand with anything? Just ring, we will take care of you.</p>
+<p class="num" id="contactNum"></p>
+<div class="row"><a class="btn" id="callBtn">✆ Call now</a><a class="btn alt" id="waBtn" target="_blank" rel="noopener">✿ WhatsApp</a></div>
+</div>
+<p style="margin-top:22px"><a class="btn" id="venueMap" target="_blank" rel="noopener">Open in Maps</a></p></div></div></div></section>
+<section id="gallery"><div class="wrap"><h2>Gallery</h2><div class="rule"></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div></div></section>
+<section id="rsvp" class="mist"><div class="wrap"><h2>Join Us</h2><p class="lede">Tell us you're coming and leave a blessing for the couple.</p><div class="rule"></div>
+<form id="form">
+<label>Your name<input id="f-name" required maxlength="80" autocomplete="name"></label>
+<label>Will you attend?<select id="f-att"><option value="yes">Joyfully accept</option><option value="no">Regretfully decline</option></select></label>
+<fieldset><legend>Which celebrations?</legend><div id="f-events"></div></fieldset>
+<label>Number of guests, including you<input id="f-count" type="number" min="1" max="15" value="1"></label>
+<label>Dietary needs<input id="f-diet" maxlength="200"></label>
+<label>Stay and travel notes<input id="f-stay" maxlength="300"></label>
+<label>Your wish for the couple (shown on the wall)<textarea id="f-wish" maxlength="400"></textarea></label>
+<p style="margin-top:18px"><button class="btn" id="send">Send RSVP</button></p>
+<p class="sans" id="status" role="status" style="margin-top:12px;font-size:.9rem"></p>
+<div class="row" id="alt" hidden style="justify-content:flex-start;margin-top:10px"><a class="btn ghost" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="btn ghost" id="copy">Copy reply</button></div>
+</form>
+<div class="wall" id="wall"></div></div></section>
+</main>
+<footer><div class="medal" id="mono2"></div><h2 id="foot"></h2></footer>
+<button class="btn" id="edit" hidden>Edit website</button>
+<dialog id="light" aria-label="Photo"><div id="lightBody"></div><p id="lightCap" class="lede"></p><div class="row"><button class="btn ghost" data-step="-1">Previous</button><button class="btn" data-close>Close</button><button class="btn ghost" data-step="1">Next</button></div></dialog>
+<dialog id="editor" aria-label="Edit website"></dialog>
+</div>
+<script type="application/json" id="embedded">{"site": {"address": "Near Yashraj Petrol Pump, Damoh", "arrival": "Please arrive before the morning of 10 February, and contact Aman after you arrive.", "city": "Damoh, MadhyaPradesh", "contactName": "Aman", "contactPhone": "9589911969", "couple": "", "dates": "09 – 10 February 2027", "directions": "Damoh City railway station is about 20 minutes away.", "invite": "With the blessings of our families, we invite you to celebrate beneath the palace arches.", "mapUrl": "https://www.google.com/maps/place/Yashraj+royal+palace/@23.7955123,79.3434639,17z/data=!3m1!4b1!4m6!3m5!1s0x3978ab1212babc55:0x5f588b0d11c9838d!8m2!3d23.7955123!4d79.3434639!16s%2Fg%2F11sh563fhs", "p1": "Abhishek", "p2": "Shimon", "phone": "918827804347", "stay": "Stay details will be shared shortly. For any help, please contact Aman.", "venue": "Yashraj Royal Palace", "venueImg": "images/palace.jpg"}, "events": [{"colors": "#006A4E,#C99700", "date": "09 February 2027", "dress": "Green (traditional), yellow, mustard", "name": "Mehendi", "note": "Let's dance, laugh, and make memories that will last long after the mehendi fades! 🌸", "place": "Yashraj Royal Palace", "time": "5:00 PM"}, {"colors": "#FFD700,#B57EDC", "date": "09 February 2027", "dress": "Yellow, Lavender Purple", "name": "Haldi", "note": "A splash of yellow, a touch of love, and blessings from above! 💛", "place": "Yashraj Royal Palace", "time": "2:00 PM"}, {"colors": "#FAF6F0,#1f2a44,#C8A951", "date": "10 February 2027", "dress": "Formal, in ivory and midnight", "name": "The Lagan – A Promise of Togetherness", "note": "Where blessings unite two souls, and traditions weave a forever bond. ✨", "place": "Yashraj Royal Palace", "time": "4:30 PM"}, {"colors": "#F4C2C2,#D6B36A,#FAF6F0", "date": "10 February 2027", "dress": "Traditional, in blush and gold", "name": "Baraat & Ceremony", "note": "Seven sacred steps, seven eternal vows, and one beautiful journey of togetherness.", "place": "Yashraj Royal Palace", "time": "9:00 PM"}, {"colors": "#F4C2C2,#D6B36A,#FAF6F0", "date": "11 February 2027", "dress": "Traditional, in blush and gold", "name": "Wedding pheras", "note": "With every step around the fire, a promise for this lifetime and beyond.", "place": "Yashraj Royal Palace", "time": "3:00 AM"}, {"colors": "#F8F4EC,#E8B4B8", "date": "11 February 2027", "dress": "Ivory Silk,Blush Rose", "name": "Vidaai", "note": "A bittersweet farewell, a beautiful beginning.", "place": "Yashraj Royal Palace", "time": "8:00 AM"}], "story": [{"img": "images/families.jpg", "text": "Our families came together over tea and conversation, and found shared values and warmth.", "title": "Two families meet", "when": "The blessing"}, {"img": "images/talk.jpg", "text": "A first conversation, a few shy smiles, and the feeling that this could be home.", "title": "Getting to know each other", "when": "The first talk"}, {"img": "images/promise.jpg", "text": "With our elders’ blessings, we said yes to each other and to a life together.", "title": "A yes from both hearts", "when": "The promise"}, {"img": "images/forever.jpg", "text": "We may be at the start of our love story, and we would be happy to have you there as it unfolds.", "title": "Forever starts here", "when": "The new beginning"}], "gallery": [{"cap": "Mehndi celebration", "cat": "Photos", "img": "images/mehndi.jpg"}, {"cap": "Haldi ceremony", "cat": "Photos", "img": "images/haldi.jpg"}, {"cap": "The baraat", "cat": "Photos", "img": "images/baraat.jpg"}, {"cap": "Exchanging garlands", "cat": "Photos", "img": "images/garland.jpg"}, {"cap": "The sacred fire", "cat": "Photos", "img": "images/pheras.jpg"}]}</script>
+<script id="js">
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const PRISTINE=$('#app').innerHTML;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const DEF={
+site:{p1:'Aanya',p2:'Vihaan',dates:'18 – 20 February 2027',city:'Udaipur, Rajasthan',invite:'With the blessings of our families, we invite you to celebrate beneath the palace arches.',venue:'The Courtyard Palace (sample)',address:'Lake Pichola Road, Udaipur',directions:'About 45 minutes by road from Udaipur airport (UDR).\nUdaipur City railway station is about 15 minutes away.',stay:'Add your room block, nearby hotels and booking deadline here.',arrival:'Add pickup times, parking and who to call on arrival.',phone:'',couple:'',venueImg:''},
+events:[
+{name:'Mehendi',date:'18 February 2027',time:'11:00 AM',place:'Garden Courtyard',dress:'Sage, mint and marigold',colors:'#4A6B5D,#a9c3a0,#e0a526',note:'Henna, folk music and a long lunch.'},
+{name:'Sangeet',date:'18 February 2027',time:'7:00 PM',place:'Durbar Hall',dress:'Jewel tones and sparkle',colors:'#9E2A4B,#2f4a7a,#C8A951',note:'An evening of family performances and dancing.'},
+{name:'Baraat & Ceremony',date:'19 February 2027',time:'4:00 PM',place:'Lotus Mandap',dress:'Traditional, in blush and gold',colors:'#e9b7bd,#C8A951,#FAF6F0',note:'The procession arrives, followed by the pheras at sunset.'},
+{name:'Reception',date:'20 February 2027',time:'7:30 PM',place:'Lakeside Terrace',dress:'Formal, in ivory and midnight',colors:'#FAF6F0,#1f2a44,#C8A951',note:'Dinner under the stars.'}],
+story:[
+{"when": "The blessing", "title": "Two families meet", "text": "Our families came together over tea and conversation, and found shared values and warmth.", "img": ""},
+{"when": "The first talk", "title": "Getting to know each other", "text": "A first conversation, a few shy smiles, and the feeling that this could be home.", "img": ""},
+{"when": "The promise", "title": "A yes from both hearts", "text": "With our elders’ blessings, we said yes to each other and to a life together.", "img": ""},
+{"when": "The new beginning", "title": "Forever starts here", "text": "We may be at the start of our love story, and we would be happy to have you there as it unfolds.", "img": ""}],
+gallery:[{cat:'Illustrations',cap:'The mandap',img:'',art:'mandap'},{cat:'Illustrations',cap:'Exchanging garlands',img:'',art:'jaimala'},{cat:'Illustrations',cap:'Mehendi hands',img:'',art:'mehendi'},{cat:'Illustrations',cap:'Beat of the dhol',img:'',art:'dhol'},{cat:'Illustrations',cap:'Two rings',img:'',art:'rings'},{cat:'Illustrations',cap:'Lamps of blessing',img:'',art:'diya'}]};
+const data=JSON.parse(JSON.stringify(DEF));
+let embedded=JSON.parse($('#embedded').textContent); if(embedded)Object.assign(data,embedded);
+let db=null,assets=null,user=null,dl=null,canEdit=false,contentReady=false,filter='All',shown=[],li=0;
+
+/* illustrations */
+const flower=(x,y,r,a,c)=>`<g transform="translate(${x|0} ${y|0}) rotate(${a|0}) scale(${r.toFixed(2)})"><g fill="${c}"><path id="b" d="M0 0C-9-5-9-15 0-17C9-15 9-5 0 0Z"/><path transform="rotate(120)" d="M0 0C-9-5-9-15 0-17C9-15 9-5 0 0Z"/><path transform="rotate(240)" d="M0 0C-9-5-9-15 0-17C9-15 9-5 0 0Z"/></g><circle r="2" fill="#fff2c2"/></g>`;
+const leaf=(x,y,a,s)=>`<path transform="translate(${x|0} ${y|0}) rotate(${a|0}) scale(${s.toFixed(2)})" d="M0 0Q10-9 24 0Q10 9 0 0Z" fill="#4A6B5D" opacity=".85"/>`;
+const art={
+dome:'<path d="M20 190V120H40V95Q40 70 75 60Q100 52 100 25Q100 52 125 60Q160 70 160 95V120H180V190Z" fill="#C8A951" opacity=".75"/><path d="M80 190V150Q80 128 100 120Q120 128 120 150V190Z" fill="#FAF6F0"/><circle cx="100" cy="20" r="4" fill="#9E2A4B"/>',
+peacock:Array.from({length:9},(_,i)=>`<g transform="rotate(${-80+i*20} 100 150)"><path d="M100 150V55" stroke="#4A6B5D" stroke-width="2"/><ellipse cx="100" cy="52" rx="11" ry="16" fill="#4A6B5D"/><ellipse cx="100" cy="54" rx="6" ry="9" fill="#C8A951"/><circle cx="100" cy="56" r="3.5" fill="#24456b"/></g>`).join('')+'<path d="M100 190C70 175 85 145 98 130C105 120 100 108 94 108C96 98 110 100 112 112C114 130 108 135 118 150C132 172 118 190 100 190Z" fill="#24456b"/><circle cx="101" cy="108" r="2" fill="#fff"/>',
+couple:'<path d="M28 190Q42 110 68 105Q94 110 100 190Z" fill="#9E2A4B"/><path d="M106 190L112 108Q134 98 154 108L166 190Z" fill="#e8ddc4" stroke="#C8A951"/><circle cx="70" cy="86" r="18" fill="#c98f6b"/><path d="M50 90Q46 60 72 62Q94 66 90 90Q80 68 60 76L56 118Q40 108 50 90Z" fill="#3a2224"/><circle cx="133" cy="84" r="18" fill="#c98f6b"/><path d="M112 76Q114 50 136 52Q160 58 154 76Q134 66 112 76Z" fill="#9E2A4B"/><circle cx="133" cy="58" r="4" fill="#C8A951"/>'+flower(40,35,1.3,10,'#c9426b')+flower(65,25,1,50,'#e06c8d')+flower(162,35,1.2,80,'#c9426b'),
+lotus:[-70,-35,35,70,0].map(a=>`<path transform="rotate(${a} 100 140)" d="M100 140C70 110 80 75 100 50C120 75 130 110 100 140Z" fill="#d9768f" stroke="#FAF6F0" stroke-width="2"/>`).join('')+'<path d="M25 160Q60 145 100 160T175 160M45 175Q75 165 105 175T160 175" fill="none" stroke="#4A6B5D" stroke-width="3"/>'};
+/* wedding scenes */
+const ring=(n,f)=>Array.from({length:n},(_,i)=>f(i,360/n*i)).join('');
+const bead=(x0,y0,cx,cy,x1,y1,n)=>ring(n,i=>{const t=i/(n-1),u=1-t;return `<circle cx="${u*u*x0+2*u*t*cx+t*t*x1}" cy="${u*u*y0+2*u*t*cy+t*t*y1}" r="4" fill="${['#e0962a','#9E2A4B','#FAF6F0'][i%3]}"/>`});
+art.mandap='<path d="M20 190H180V178H20Z" fill="#C8A951"/><path d="M36 178V72M70 178V88M130 178V88M164 178V72" stroke="#C8A951" stroke-width="6"/><path d="M24 76Q100 4 176 76Z" fill="#9E2A4B"/><path d="M100 28V16" stroke="#C8A951" stroke-width="3"/><circle cx="100" cy="14" r="5" fill="#C8A951"/>'+bead(36,80,68,116,100,80,11)+bead(100,80,132,116,164,80,11)+'<path d="M82 176H118L112 162H88Z" fill="#7a3b20"/><path d="M100 128Q124 154 100 162Q76 154 100 128Z" fill="#e0762a"/><path d="M100 142Q112 156 100 161Q88 156 100 142Z" fill="#ffd45c"/>';
+art.jaimala=art.couple.split('<g transform')[0]+bead(52,108,70,168,88,108,13)+bead(117,108,135,168,153,108,13)+bead(30,50,100,0,170,50,17);
+art.mehendi='<path d="M70 198V142Q48 125 36 102Q34 90 46 94L70 118V52Q70 40 78 40Q86 40 86 52V100H90V32Q90 20 98 20Q106 20 106 32V100H110V40Q110 28 118 28Q126 28 126 40V104H130V60Q130 50 137 50Q144 50 144 60V140Q144 165 132 176V198Z" fill="#e2b08c"/><g fill="none" stroke="#7a2e1d" stroke-width="2"><circle cx="107" cy="138" r="8"/><circle cx="107" cy="138" r="22" stroke-dasharray="3 4"/>'+ring(8,(i,a)=>`<path transform="rotate(${a} 107 138)" d="M107 130Q100 120 107 112Q114 120 107 130"/>`)+'<path d="M74 172Q107 184 140 172M74 182Q107 194 132 182M74 56H82M94 36H102M114 44H122M133 64H141M74 66H82M94 46H102M114 54H122M133 74H141"/></g>';
+art.dhol='<g transform="rotate(-12 100 122)"><path d="M45 82Q100 62 155 82V162Q100 182 45 162Z" fill="#9E2A4B"/><path d="M45 92L65 156L85 80L105 168L125 80L145 156L155 92" fill="none" stroke="#C8A951" stroke-width="3"/><ellipse cx="45" cy="122" rx="14" ry="40" fill="#f3e6c8" stroke="#C8A951" stroke-width="4"/><ellipse cx="155" cy="122" rx="14" ry="40" fill="#f3e6c8" stroke="#C8A951" stroke-width="4"/></g><path d="M40 30L80 72M165 28L124 72" stroke="#7a3b20" stroke-width="6" stroke-linecap="round"/>'+bead(10,20,100,75,190,20,21);
+art.rings='<g fill="none" stroke="#C8A951" stroke-width="10"><circle cx="78" cy="128" r="40"/><circle cx="122" cy="128" r="40"/></g><path d="M122 70L140 82L122 98L104 82Z" fill="#fff" stroke="#9E2A4B" stroke-width="2"/>'+flower(45,60,1.6,15,'#c9426b')+flower(75,40,1.2,60,'#e06c8d')+flower(160,52,1.5,90,'#c9426b')+leaf(52,68,25,1.3)+leaf(140,48,160,1.2);
+art.diya=[[55,160,.8],[145,160,.8],[100,178,1.15]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-38 -14Q0 30 38 -14Z" fill="#a9502a"/><path d="M-38 -14Q0 0 38 -14" fill="none" stroke="#C8A951" stroke-width="4"/><path d="M0 -62Q22 -28 0 -14Q-22 -28 0 -62Z" fill="#e0862a"/><path d="M0 -44Q10 -24 0 -16Q-10 -24 0 -44Z" fill="#ffd45c"/></g>`).join('')+bead(10,30,55,80,100,30,13)+bead(100,30,145,80,190,30,13);
+const draw=(k,label)=>`<svg viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${esc(label)}" style="background:#EBF1F5">${art[k]||art.lotus}</svg>`;
+const src=id=>!id?'':/^(data:|\/_blob\/|images\/)/.test(id)?id:'/_blob/'+encodeURIComponent(id);
+const pic=(id,k,label)=>id?`<img src="${esc(src(id))}" alt="${esc(label)}" loading="lazy">`:draw(k,label);
+
+/* scalloped arch and garland, drawn to the box's real size */
+function arch(){
+const el=$('#arch'),W=el.clientWidth,H=el.clientHeight;if(!W)return;
+el.querySelector(':scope>svg')?.remove();
+const small=W<520,m=small?14:26,sp=Math.min(H*.34,W*.55),top=small?28:40;
+const q=(a,c,b,t)=>a.map((v,i)=>(1-t)**2*v+2*(1-t)*t*c[i]+t*t*b[i]);
+const pts=[];const n=7;
+for(let i=0;i<=n;i++)pts.push(q([m,sp],[m,top+20],[W/2,top],i/n));
+for(let i=1;i<=n;i++)pts.push(q([W/2,top],[W-m,top+20],[W-m,sp],i/n));
+let d=`M${m} ${H}L${m} ${sp}`;
+for(let i=1;i<pts.length;i++){const r=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])*.6;d+=`A${r} ${r} 0 0 1 ${pts[i]}`}
+d+=`L${W-m} ${H}`;
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const C=['#c9426b','#d9567c','#9E2A4B','#e88aa5'];let g='';
+const bloom=(x,y,s)=>{g+=leaf(x,y,rnd()*360,s*.8)+flower(x+rnd()*14-7,y+rnd()*14-7,s*(.6+rnd()*.5),rnd()*120,C[rnd()*4|0])};
+const s=small?.7:1.05;
+pts.forEach((p,i)=>{const k=1-Math.min(i,pts.length-1-i)/(pts.length/2);for(let j=0;j<(small?4:6)+k*5;j++)bloom(p[0]+(rnd()-.5)*34*s,p[1]+(rnd()-.5)*30*s,s)});
+for(const [x,len] of [[m,H*.34],[W-m,H*.22]])for(let y=sp;y<sp+len;y+=9)bloom(x+Math.sin(y/22)*7,y,s*(1-(y-sp)/len*.5));
+el.insertAdjacentHTML('afterbegin',`<svg width="${W}" height="${H}" aria-hidden="true"><path d="${d}Z" fill="#FAF6F0" opacity=".92"/><path d="${d}" fill="none" stroke="#C8A951" stroke-width="3"/><path d="${d}" fill="none" stroke="#C8A951" stroke-width="1" transform="translate(${W*.025} ${H*.025}) scale(.95)"/><g class="par">${g}</g></svg>`);
+}
+
+const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const mapLink=(q,atVenue)=>atVenue&&/^https:\/\//.test(data.site.mapUrl||'')?data.site.mapUrl:maps(q);
+function render(){
+const s=data.site;
+$$('[data-k]').forEach(e=>e.textContent=s[e.dataset.k]||'');
+const mono=(s.p1[0]||'')+'&'+(s.p2[0]||'');$('#mono').textContent=$('#mono2').textContent=mono;
+$('#foot').textContent=s.p1+' & '+s.p2;document.title=s.p1+' & '+s.p2+' wedding';
+$('#sampleNote').hidden=!(s.p1===DEF.site.p1&&s.p2===DEF.site.p2);
+$('#storyList').innerHTML=(s.couple?`<div class="frame" style="max-width:300px;margin:0 auto">${pic(s.couple,'jaimala','The couple')}</div>`:'')+data.story.map((m,i)=>`<article class="mile"><div class="frame">${pic(m.img,['diya','jaimala','rings','mandap'][i%4],m.title)}</div><div><p class="yr">${esc(m.when)}</p><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p></div></article>`).join('');
+$('#eventList').innerHTML=data.events.map(e=>`<article class="card"><h3>${esc(e.name)}</h3><p class="meta">${esc(e.date)}<br>${esc(e.time)}<br>${esc(e.place)}</p><div class="dots" aria-hidden="true">${String(e.colors||'').split(',').filter(c=>/^\s*#[0-9a-f]{3,6}\s*$/i.test(c)).map(c=>`<i style="background:${c.trim()}"></i>`).join('')}</div><p class="meta">Dress: ${esc(e.dress)}</p><p>${esc(e.note)}</p><a class="btn ghost" target="_blank" rel="noopener" href="${esc(mapLink(e.place+', '+s.venue+', '+s.city,e.place===s.venue))}">Map</a></article>`).join('');
+$('#venuePic').innerHTML=pic(s.venueImg,'mandap','Wedding venue');
+const cp=String(s.contactPhone||'').replace(/\D/g,''),full=cp.length===10?'91'+cp:cp;
+$('#contact').hidden=!cp;if(cp){$('#contactNum').textContent=full.length===12?'+91 '+full.slice(2,7)+' '+full.slice(7):'+'+full;$('#callBtn').href='tel:+'+full;$('#waBtn').href='https://wa.me/'+full}
+$('#crown').innerHTML=`<svg viewBox="0 0 200 80" width="200" height="80">${[[30,52,.9],[52,40,1.2],[148,40,1.2],[170,52,.9],[70,48,.9],[130,48,.9]].map(([x,y,r],i)=>leaf(x,y,i%2?20:160,1)+flower(x,y,r,i*40,i%2?'#e88aa5':'#d9567c')).join('')}<circle cx="100" cy="42" r="28" fill="#FAF6F0" stroke="#C8A951" stroke-width="3"/><circle cx="100" cy="42" r="23" fill="none" stroke="#C8A951"/><text x="100" y="53" text-anchor="middle" font-family="'Pinyon Script',cursive" font-size="34" fill="#9E2A4B">${esc((s.contactName||' ')[0])}</text></svg>`;
+$('#venueMap').href=mapLink(s.venue+', '+s.address,true);
+const cats=['All',...new Set(data.gallery.map(g=>g.cat).filter(Boolean))];if(!cats.includes(filter))filter='All';
+$('#filters').innerHTML=cats.map(c=>`<button aria-pressed="${c===filter}" data-cat="${esc(c)}">${esc(c)}</button>`).join('');
+shown=data.gallery.filter(g=>filter==='All'||g.cat===filter);
+$('#grid').innerHTML=shown.map((g,i)=>`<button data-i="${i}" aria-label="Open ${esc(g.cap)}">${pic(g.img,g.art,g.cap)}</button>`).join('');
+const on=new Set($$('#f-events input:not(:checked)').map(i=>i.value));
+$('#f-events').innerHTML=data.events.map(e=>`<label class="check"><input type="checkbox" value="${esc(e.name)}" ${on.has(e.name)?'':'checked'}>${esc(e.name)}</label>`).join('');
+arch();
+}
+function show(i){li=(i+shown.length)%shown.length;const g=shown[li];$('#lightBody').innerHTML=pic(g.img,g.art,g.cap);$('#lightCap').textContent=g.cap||''}
+$('#filters').onclick=e=>{const c=e.target.dataset.cat;if(c){filter=c;render()}};
+$('#grid').onclick=e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);$('#light').showModal()}};
+$('#light').onclick=e=>{if(e.target.dataset.step)show(li+ +e.target.dataset.step);else if('close' in e.target.dataset||e.target.id==='light')$('#light').close()};
+$('#light').onkeydown=e=>{if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)};
+
+/* RSVP */
+let reply='';
+$('#form').onsubmit=async e=>{e.preventDefault();
+const v=i=>$('#f-'+i).value.trim(),yes=v('att')==='yes';
+const r={name:v('name'),attending:v('att'),events:yes?$$('#f-events input:checked').map(i=>i.value):[],guests:yes?Math.max(1,+v('count')||1):0,diet:v('diet'),stay:v('stay'),wish:v('wish')};
+if(!r.name){$('#status').textContent='Please add your name.';return}
+reply=`RSVP for ${data.site.p1} & ${data.site.p2}\nName: ${r.name}\nAttending: ${r.attending}\nEvents: ${r.events.join(', ')||'-'}\nGuests: ${r.guests}\nDiet: ${r.diet||'-'}\nStay: ${r.stay||'-'}\nWish: ${r.wish||'-'}`;
+$('#send').disabled=true;$('#status').textContent='Sending…';let ok=false;
+try{if(db&&user){const id=await user.id();const {wish,...priv}=r;await db.doc('rsvps/'+id).set({...priv,at:Date.now()});ok=true;
+if(wish){await db.doc('wishes/'+id).set({name:r.name,wish,at:Date.now()})}}}catch(err){}
+$('#send').disabled=false;
+$('#status').textContent=ok?'Thank you. Your reply is saved, and sending again updates it.':'This page could not save your reply. Send it to the couple on WhatsApp, or copy it.';
+const ph=String(data.site.phone||'').replace(/\D/g,'');
+$('#wa').hidden=!ph;$('#wa').href='https://wa.me/'+ph+'?text='+encodeURIComponent(reply);$('#alt').hidden=ok&&!ph;
+if(!window.claude&&ph){$('#status').textContent='Opening WhatsApp. Press send there to deliver your RSVP. If it did not open, use the button below.';window.open($('#wa').href,'_blank','noopener')}};
+$('#copy').onclick=()=>navigator.clipboard.writeText(reply).then(()=>$('#status').textContent='Copied.').catch(()=>$('#status').textContent=reply);
+
+/* editor */
+const SITE=[['p1','Partner 1 name'],['p2','Partner 2 name'],['dates','Wedding dates'],['city','City'],['invite','Invitation line',1],['phone','WhatsApp number for RSVPs, with country code'],['venue','Venue name'],['address','Venue address'],['mapUrl','Google Maps link for the venue'],['directions','Directions',1],['stay','Accommodation tips',1],['arrival','Arrival details',1],['contactName','Help contact name'],['contactPhone','Help contact number']];
+const LISTS={events:['Events',[['name','Name'],['date','Date'],['time','Time'],['place','Place'],['dress','Dress code'],['colors','Palette (hex codes, comma separated)'],['note','Notes',1]]],story:['Story milestones',[['when','Year or label'],['title','Title'],['text','Story',1],['img','Photo',2]]],gallery:['Gallery',[['cap','Caption'],['cat','Category (used for filters)'],['img','Photo',2]]]};
+let draft,dirty=false;
+const field=(path,label,type,val)=>type===2?`<label>${label}<input type="file" accept="image/*" data-up="${path}" ${assets?'':'disabled'}></label>${val?`<img src="${esc(src(val))}" alt="" style="height:80px;margin-top:6px"><button type="button" class="link" data-clear="${path}">Remove photo</button>`:''}`:`<label>${label}${type?`<textarea data-p="${path}">${esc(val)}</textarea>`:`<input data-p="${path}" value="${esc(val)}">`}</label>`;
+const get=p=>p.split('.').reduce((o,k)=>o[k],draft),put=(p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((o,x)=>o[x],draft)[l]=v;dirty=true};
+function form(){
+const ed=$('#editor'),open=$$('#editor details[open]').map(d=>d.id),y=ed.scrollTop;
+ed.innerHTML=`<h3 style="font:600 1.6rem var(--serif);color:var(--rose)">Edit your website</h3><p class="sans" style="font-size:.85rem">Change anything, add photos, then press Save.</p>
+<details id="d-site"><summary>Names, venue and travel</summary>${SITE.map(([k,l,t])=>field('site.'+k,l,t,draft.site[k]||'')).join('')}${field('site.couple','Couple portrait',2,draft.site.couple)}${field('site.venueImg','Venue photo',2,draft.site.venueImg)}</details>`+
+Object.entries(LISTS).map(([key,[title,fs]])=>`<details id="d-${key}"><summary>${title} (${draft[key].length})</summary>${draft[key].map((it,i)=>`<div class="item">${fs.map(([k,l,t])=>field(`${key}.${i}.${k}`,l,t,it[k]||'')).join('')}<button type="button" class="link" data-del="${key}.${i}">Remove this entry</button></div>`).join('')}<p style="margin-top:12px"><button type="button" class="btn ghost" data-add="${key}">Add entry</button></p>${key==='gallery'&&assets?'<label>Add several photos at once<input type="file" accept="image/*" multiple data-many></label>':''}</details>`).join('')+
+`<details id="d-rsvp"><summary>Guest replies</summary><div id="replies" class="sans">Loading…</div></details>${dl?'<p style="margin-top:14px"><button type="button" class="link" data-export>Download the website as one HTML file</button></p>':''}<div class="bar"><button class="btn" data-save ${contentReady?'':'disabled'}>Save</button><button class="btn ghost" data-shut>Close</button><span class="sans" id="edmsg" role="status">${contentReady?'':'Still loading saved details…'}</span></div>`;
+open.forEach(id=>{const d=$('#'+id);if(d)d.open=true});ed.scrollTop=y;
+$('#d-rsvp').ontoggle=replies;if($('#d-rsvp').open)replies();
+}
+let rows=[];
+async function replies(){const box=$('#replies');if(!box||!$('#d-rsvp').open)return;
+try{const q=await db.collection('rsvps').get();rows=q.docs.map(d=>d.data());
+const n=rows.reduce((a,r)=>a+(+r.guests||0),0);
+box.innerHTML=rows.length?`<p>${rows.length} replies, ${n} guests expected</p><div style="overflow-x:auto"><table><tr><th>Name</th><th>Coming</th><th>Events</th><th>Guests</th><th>Diet / stay</th></tr>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.attending)}</td><td>${esc([].concat(r.events||[]).join(', '))}</td><td>${esc(r.guests)}</td><td>${esc([r.diet,r.stay].filter(Boolean).join(' / '))}</td></tr>`).join('')}</table></div>${dl?'<button type="button" class="link" data-csv>Download as CSV</button>':''}`:'No replies yet.';
+}catch(e){box.textContent='Replies could not be loaded. Close and reopen this section to retry.'}}
+async function upload(file){
+const bmp=await createImageBitmap(file),k=Math.min(1,1600/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');
+c.width=bmp.width*k;c.height=bmp.height*k;const x=c.getContext('2d');x.fillStyle='#FAF6F0';x.fillRect(0,0,c.width,c.height);x.drawImage(bmp,0,0,c.width,c.height);
+return (await assets.upload(await new Promise(r=>c.toBlob(r,'image/jpeg',.85)))).id}
+const msg=t=>{const m=$('#edmsg');if(m)m.textContent=t};
+async function save(){msg('Saving…');try{
+await db.doc('content/site').set(draft.site);
+for(const k of Object.keys(LISTS))await db.doc('content/'+k).set({items:draft[k]});
+Object.assign(data,JSON.parse(JSON.stringify(draft)));dirty=false;render();msg('Saved.')}catch(e){msg('Could not save. Check your connection and press Save again.')}}
+async function exportSite(){msg('Preparing download…');try{
+const out=JSON.parse(JSON.stringify(draft));
+const inline=async o=>{for(const k of ['img','couple','venueImg'])if(o[k]&&!o[k].startsWith('data:')){const b=await (await fetch(src(o[k]))).blob();o[k]=await new Promise(r=>{const f=new FileReader;f.onload=()=>r(f.result);f.readAsDataURL(b)})}};
+for(const o of [out.site,...out.story,...out.gallery])await inline(o);
+const t='script';
+const html=`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(out.site.p1)} & ${esc(out.site.p2)} wedding</title>${$('#fonts').outerHTML}<style id="css">${$('#css').textContent}</style></head><body><div id="app">${PRISTINE}</div><${t} type="application/json" id="embedded">${JSON.stringify(out).replace(/</g,'\\u003c')}</${t}><${t} id="js">${$('#js').textContent}</${t}></body></html>`;
+await dl.save({filename:'wedding-website.html',data:html});msg('Download ready.')}catch(e){msg('Download did not complete. Try again.')}}
+$('#edit').onclick=()=>{if(!dirty)draft=JSON.parse(JSON.stringify(data));form();$('#editor').showModal()};
+const ed=$('#editor');
+ed.oninput=e=>{if(e.target.dataset.p)put(e.target.dataset.p,e.target.value)};
+ed.onchange=async e=>{const t=e.target;if(t.type!=='file'||!t.files.length)return;msg('Uploading…');
+try{if('many' in t.dataset){for(const f of t.files){draft.gallery.push({img:await upload(f),cap:f.name.replace(/\.\w+$/,''),cat:'Photos'});dirty=true}}else put(t.dataset.up,await upload(t.files[0]));form();msg('Photo added. Press Save to keep it.')}catch(err){form();msg('That photo could not be uploaded. Try a JPG or PNG.')}};
+ed.onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if('save' in d)save();else if('shut' in d)ed.close();else if('export' in d)exportSite();
+else if('csv' in d){const q=v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"';dl.save({filename:'rsvps.csv',data:[['Name','Attending','Events','Guests','Diet','Stay'],...rows.map(r=>[r.name,r.attending,[].concat(r.events||[]).join('; '),r.guests,r.diet,r.stay])].map(r=>r.map(q).join(',')).join('\n')}).catch(()=>{})}
+else if(d.add){draft[d.add].push(d.add==='gallery'?{cap:'',cat:'Photos',img:''}:{});dirty=true;form()}
+else if(d.del){const[k,i]=d.del.split('.');draft[k].splice(+i,1);dirty=true;form()}
+else if(d.clear){put(d.clear,'');form()}};
+
+function wishes(list){$('#wall').innerHTML=list.sort((a,b)=>b.at-a.at).map(w=>`<figure class="wish">${esc(w.wish)}<b>${esc(w.name)}</b>${canEdit?`<button class="link" data-rm="${esc(w.id)}">Remove</button>`:''}</figure>`).join('')}
+let wl=[];$('#wall').onclick=e=>{const id=e.target.dataset.rm;if(id)db.doc('wishes/'+id).delete().catch(()=>{e.target.textContent='Could not remove'})};
+
+render();
+let rw=innerWidth,tm;addEventListener('resize',()=>{if(innerWidth!==rw){rw=innerWidth;clearTimeout(tm);tm=setTimeout(arch,150)}});
+document.fonts?.ready.then(arch);
+let tick=0;addEventListener('scroll',()=>{if(tick||matchMedia('(prefers-reduced-motion:reduce)').matches)return;tick=requestAnimationFrame(()=>{tick=0;const p=$('.par');if(p&&scrollY<900)p.style.transform=`translateY(${scrollY*.04}px)`})},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('enter');io.unobserve(e.target)}}),{threshold:.08});
+$$('main section:not(#hero) .wrap').forEach(e=>io.observe(e));
+
+(async()=>{if(!window.claude?.use)return;
+[db,assets,user,dl]=await Promise.all(['db','assets','user','downloads'].map(n=>claude.use(n)));
+if(!db)return;
+canEdit=(await user?.canEdit())??false;$('#edit').hidden=!canEdit;
+db.collection('content').onSnapshot(q=>{q.docs.forEach(d=>{const v=JSON.parse(JSON.stringify(d.data()));if(d.id==='site')data.site={...DEF.site,...v};else if(LISTS[d.id])data[d.id]=v.items||[]});
+if(!q.metadata?.fromCache||q.docs.length){const first=!contentReady;contentReady=true;render();if(first&&$('#editor').open){if(!dirty)draft=JSON.parse(JSON.stringify(data));form()}}},()=>{});
+db.collection('wishes').onSnapshot(q=>{wl=q.docs.map(d=>({...d.data(),id:d.id}));wishes(wl)},()=>{});
+})();
+})();
+</script>
+</body>
+</html>
